@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto - Proyecto Hidroponía Escolar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(67, 233, 123, 0.3);
+        }
+        
+        .highlight-box h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .highlight-box .amount {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        thead th {
+            padding: 18px 15px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        thead th:last-child {
+            text-align: right;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9fa;
+            transition: background 0.3s ease;
+        }
+        
+        tbody td {
+            padding: 15px;
+            color: #333;
+        }
+        
+        tbody td:first-child {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        tbody td:last-child {
+            text-align: right;
+            font-weight: bold;
+        }
+        
+        .category-header {
+            background: #f8f9fa !important;
+            font-weight: bold;
+            color: #667eea !important;
+            font-size: 1.1em;
+        }
+        
+        .category-header td {
+            padding: 12px 15px !important;
+        }
+        
+        .zero-cost {
+            color: #43e97b !important;
+            font-weight: bold;
+        }
+        
+        .optional-cost {
+            color: #feca57 !important;
+        }
+        
+        .subtotal-row {
+            background: #e8eaf6 !important;
+            font-weight: bold;
+        }
+        
+        .total-row {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%) !important;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .total-row td {
+            padding: 20px 15px !important;
+            color: #667eea !important;
+        }
+        
+        .notes {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .notes h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notes ul {
+            color: #856404;
+            line-height: 1.8;
+            margin-left: 20px;
+        }
+        
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .summary-card h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .footer-info {
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .highlight-box .amount {
+                font-size: 2em;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            thead th, tbody td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 PRESUPUESTO DEL PROYECTO</h1>
+            <p>Sistema de Hidroponía Escolar con Materiales Reciclados</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h2>Inversión Total del Proyecto</h2>
+            <div class="amount">S/. 0.00 - S/. 20.00</div>
+            <p style="font-size: 1.1em;">($0 - $5 USD aproximadamente)</p>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>CONCEPTO</th>
+                    <th>DESCRIPCIÓN</th>
+                    <th>CANTIDAD</th>
+                    <th>COSTO UNITARIO</th>
+                    <th>COSTO TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- CATEGORÍA 1: CONTENEDORES Y ESTRUCTURA -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 CONTENEDORES Y ESTRUCTURA</td>
+                </tr>
+                <tr>
+                    <td>Botellas PET 2L</td>
+                    <td>Recicladas, donadas por familias</td>
+                    <td>10 unidades</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Baldes o contenedores</td>
+                    <td>Usados, reciclados</td>
+                    <td>3 unidades</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Cajas de tecnopor</td>
+                    <td>De electrodomésticos descartados</td>
+                    <td>2 unidades</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Tubos PVC o canaletas</td>
+                    <td>Desechados de construcción</td>
+                    <td>2 metros</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL CONTENEDORES</td>
+                    <td>S/. 0.00</td>
+                </tr>
+                
+                <!-- CATEGORÍA 2: SUSTRATO Y SOPORTE -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 SUSTRATO Y SOPORTE</td>
+                </tr>
+                <tr>
+                    <td>Piedras o grava</td>
+                    <td>Recolectadas, lavadas</td>
+                    <td>2 kg</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Aserrín</td>
+                    <td>Donado por carpintería local</td>
+                    <td>1 kg</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Cascarilla de arroz</td>
+                    <td>Donada o recolectada</td>
+                    <td>1 kg</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Fibra de coco</td>
+                    <td>De desechos, opcional</td>
+                    <td>500 g</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL SUSTRATO</td>
+                    <td>S/. 0.00</td>
+                </tr>
+                
+                <!-- CATEGORÍA 3: SISTEMA DE RIEGO -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 SISTEMA DE RIEGO</td>
+                </tr>
+                <tr>
+                    <td>Mangueras viejas</td>
+                    <td>Recicladas o tubos de suero</td>
+                    <td>5 metros</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Botellas para goteo</td>
+                    <td>Sistema casero con botellas PET</td>
+                    <td>5 unidades</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Recipientes para agua</td>
+                    <td>Baldes o bidones reciclados</td>
+                    <td>2 unidades</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL SISTEMA DE RIEGO</td>
+                    <td>S/. 0.00</td>
+                </tr>
+                
+                <!-- CATEGORÍA 4: NUTRIENTES NATURALES -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 NUTRIENTES NATURALES</td>
+                </tr>
+                <tr>
+                    <td>Compost casero</td>
+                    <td>De residuos orgánicos escuela</td>
+                    <td>2 kg</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Cáscaras de huevo</td>
+                    <td>Donadas por familias, molidas</td>
+                    <td>500 g</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Ceniza de madera</td>
+                    <td>Recolectada (fuente de potasio)</td>
+                    <td>200 g</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Agua de cocción</td>
+                    <td>Residual de vegetales (cafetería)</td>
+                    <td>2 litros</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL NUTRIENTES</td>
+                    <td>S/. 0.00</td>
+                </tr>
+                
+                <!-- CATEGORÍA 5: HERRAMIENTAS Y MATERIALES -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 HERRAMIENTAS Y MATERIALES BÁSICOS</td>
+                </tr>
+                <tr>
+                    <td>Tijeras/Cutter</td>
+                    <td>De la escuela o donadas</td>
+                    <td>2 unidades</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Cinta adhesiva</td>
+                    <td>De la escuela</td>
+                    <td>1 rollo</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Alambre o piola</td>
+                    <td>Reciclado</td>
+                    <td>3 metros</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL HERRAMIENTAS</td>
+                    <td>S/. 0.00</td>
+                </tr>
+                
+                <!-- CATEGORÍA 6: SEMILLAS Y PLANTAS -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 SEMILLAS Y PLANTAS (OPCIONAL)</td>
+                </tr>
+                <tr>
+                    <td>Semillas de lechuga</td>
+                    <td>Opción 1: Extraídas de vegetales</td>
+                    <td>20 semillas</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Semillas de lechuga</td>
+                    <td>Opción 2: Compradas (opcional)</td>
+                    <td>1 sobre</td>
+                    <td class="optional-cost">S/. 3.00</td>
+                    <td class="optional-cost">S/. 3.00</td>
+                </tr>
+                <tr>
+                    <td>Semillas de hierbas</td>
+                    <td>Albahaca, cilantro (opcional)</td>
+                    <td>2 sobres</td>
+                    <td class="optional-cost">S/. 2.50</td>
+                    <td class="optional-cost">S/. 5.00</td>
+                </tr>
+                <tr>
+                    <td>Semillas de rúcula</td>
+                    <td>Crecimiento rápido (opcional)</td>
+                    <td>1 sobre</td>
+                    <td class="optional-cost">S/. 2.00</td>
+                    <td class="optional-cost">S/. 2.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL SEMILLAS</td>
+                    <td>S/. 0.00 - S/. 10.00</td>
+                </tr>
+                
+                <!-- CATEGORÍA 7: MATERIALES DE DOCUMENTACIÓN -->
+                <tr class="category-header">
+                    <td colspan="5">🔷 DOCUMENTACIÓN Y REGISTRO (OPCIONAL)</td>
+                </tr>
+                <tr>
+                    <td>Marcadores permanentes</td>
+                    <td>Para etiquetar plantas</td>
+                    <td>2 unidades</td>
+                    <td class="optional-cost">S/. 2.50</td>
+                    <td class="optional-cost">S/. 5.00</td>
+                </tr>
+                <tr>
+                    <td>Cuaderno de registro</td>
+                    <td>De la escuela o reciclado</td>
+                    <td>1 unidad</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                    <td class="zero-cost">S/. 0.00</td>
+                </tr>
+                <tr>
+                    <td>Pegamento/Silicona</td>
+                    <td>Opcional para uniones</td>
+                    <td>1 tubo</td>
+                    <td class="optional-cost">S/. 5.00</td>
+                    <td class="optional-cost">S/. 5.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="4">SUBTOTAL DOCUMENTACIÓN</td>
+                    <td>S/. 0.00 - S/. 10.00</td>
+                </tr>
+                
+                <!-- TOTAL FINAL -->
+                <tr class="total-row">
+                    <td colspan="4">💰 INVERSIÓN TOTAL DEL PROYECTO</td>
+                    <td>S/. 0.00 - S/. 20.00</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="notes">
+            <h3>📌 Notas Importantes</h3>
+            <ul>
+                <li><strong>Costo mínimo absoluto:</strong> S/. 0.00 si todos los materiales se obtienen mediante donaciones y reciclaje</li>
+                <li><strong>Costo máximo estimado:</strong> S/. 20.00 ($5 USD) si se compran semillas y algunos materiales opcionales</li>
+                <li><strong>Semillas:</strong> Pueden extraerse de vegetales frescos comprados en mercado (costo cero)</li>
+                <li><strong>Agua:</strong> Disponible en la escuela sin costo adicional</li>
+                <li><strong>Mano de obra:</strong> Estudiantes, maestros y voluntarios (sin costo)</li>
+                <li><strong>Mantenimiento mensual:</strong> S/. 0.00 - Autosostenible con compost propio</li>
+                <li><strong>Materiales reciclados:</strong> 95-100% del proyecto usa materiales reutilizados</li>
+            </ul>
+        </div>
+        
+        <div class="summary">
+            <div class="summary-card">
+                <h4>ESCENARIO ÓPTIMO</h4>
+                <div class="value">S/. 0.00</div>
+                <p style="font-size: 0.9em; margin-top: 10px;">100% donaciones</p>
+            </div>
+            
+            <div class="summary-card">
+                <h4>ESCENARIO REALISTA</h4>
+                <div class="value">S/. 10.00</div>
+                <p style="font-size: 0.9em; margin-top: 10px;">Semillas compradas</p>
+            </div>
+            
+            <div class="summary-card">
+                <h4>ESCENARIO MÁXIMO</h4>
+                <div class="value">S/. 20.00</div>
+                <p style="font-size: 0.9em; margin-top: 10px;">Materiales opcionales</p>
+            </div>
+        </div>
+        
+        <div class="footer-info">
+            <p><strong>📅 Fecha de elaboración:</strong> Octubre 2025</p>
+            <p><strong>💱 Tipo de cambio referencial:</strong> S/. 3.80 por USD</p>
+            <p><strong>📍 Ubicación:</strong> Lima, Perú</p>
+            <p style="margin-top: 15px; font-style: italic; color: #999;">
+                Los precios son referenciales y pueden variar según la región y disponibilidad local.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
